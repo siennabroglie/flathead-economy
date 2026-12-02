@@ -1,0 +1,26 @@
+{
+  "year": 2024,
+  "county": "Flathead County, Montana",
+  "source": "U.S. Census Bureau LEHD LODES 8",
+  "source_urls": {
+    "rac": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/rac/mt_rac_S000_JT00_2024.csv.gz",
+    "wac": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/wac/mt_wac_S000_JT00_2024.csv.gz"
+  },
+  "source_sha256": {
+    "rac": "f43a1eaf3eb4fec43079ace569d7e33f3bdd86a2111ab99ab2b4e13dbfab93d2",
+    "wac": "cf79c10556e49158647508e3006e1e18704da8afa44976a0925c87d5d6554c3f"
+  },
+  "output": "data/lodes/2024/flathead_lodes_jobs_by_block_group.csv",
+  "block_groups": 85,
+  "rac_block_groups_with_data": 85,
+  "wac_block_groups_with_data": 85,
+  "rac_jobs_total": 50131,
+  "wac_jobs_total": 50597,
+  "notes": [
+    "C000 is total jobs for the S000/JT00 LODES selection.",
+    "RAC is jobs by worker residence; WAC is jobs by workplace.",
+    "Census block records are aggregated to 12-digit block-group GEOIDs.",
+    "Missing block-group matches remain null and are not converted to zero.",
+    "Published year outputs are immutable during routine runs; use --rebuild-existing only for an intentional rebuild."
+  ]
+}

@@ -25,7 +25,8 @@
     2020,
     2021,
     2022,
-    2023
+    2023,
+    2024
   ],
   "characteristic_fields": [
     "C000",
@@ -272,6 +273,15 @@
       "output": "data/lodes/2023/flathead_lodes_jobs_by_block_group.csv",
       "block_groups": 85,
       "characteristics_output": "data/lodes/2023/flathead_lodes_characteristics_by_block_group.csv"
+    },
+    "2024": {
+      "rac_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/rac/mt_rac_S000_JT00_2024.csv.gz",
+      "wac_url": "https://lehd.ces.census.gov/data/lodes/LODES8/mt/wac/mt_wac_S000_JT00_2024.csv.gz",
+      "rac_sha256": "f43a1eaf3eb4fec43079ace569d7e33f3bdd86a2111ab99ab2b4e13dbfab93d2",
+      "wac_sha256": "cf79c10556e49158647508e3006e1e18704da8afa44976a0925c87d5d6554c3f",
+      "output": "data/lodes/2024/flathead_lodes_jobs_by_block_group.csv",
+      "characteristics_output": "data/lodes/2024/flathead_lodes_characteristics_by_block_group.csv",
+      "block_groups": 85
     }
   },
   "routine_overwrite_policy": "Never overwrite a complete annual output; explicit --rebuild-existing required."
