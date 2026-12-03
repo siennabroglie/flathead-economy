@@ -45,15 +45,34 @@
   </header>
 
   <main class="app-shell">
-    <aside class="control-panel" aria-label="Map controls">
+    <aside class="control-panel" aria-label="Data Selection &amp; Analysis">
       <button id="settings-collapse-toggle" class="settings-collapse-toggle" type="button" aria-expanded="true" aria-label="Collapse Map Settings" title="Collapse Map Settings">&lt;</button>
-      <section class="control-section">
-        <h2>Map Data</h2>
+      <section class="analysis-section" aria-labelledby="analysis-heading">
+        <h2 id="analysis-heading">Analysis</h2>
+        <div class="analysis-controls">
+          <label for="map-mode">Analysis mode</label>
+          <select id="map-mode">
+            <option value="single" selected>Single-variable</option>
+            <option value="combined">Combined index</option>
+          </select>
+          <label for="primary-measure">Primary measure</label>
+          <select id="primary-measure" aria-describedby="primary-measure-note">
+            <option value="jobs:total">Employment · Total jobs</option>
+          </select>
+          <label for="primary-year">Year displayed</label>
+          <select id="primary-year" hidden></select>
+          <p id="primary-measure-note" class="field-note">Choose the measure and displayed year. Gradient breaks are shared across all selected years.</p>
+        </div>
+      </section>
 
-        <section class="data-group" aria-labelledby="employment-heading">
-          <div class="group-heading">
-            <h3 id="employment-heading">Employment Data - Source: LODES 2023</h3>
-          </div>
+      <section class="control-section" aria-labelledby="data-selection-heading">
+        <h2 id="data-selection-heading">Data Selection</h2>
+        <p class="data-selection-note">County-wide data are shown by default. Select one or more block groups on the map to view data for those areas.</p>
+
+        <details class="data-group" aria-labelledby="employment-heading">
+          <summary class="group-heading">
+            <h3 id="employment-heading">Employment Data — LODES</h3>
+          </summary>
           <label for="lodes-year">Employment year</label>
           <select id="lodes-year" aria-describedby="lodes-year-note"></select>
           <p class="field-note" id="lodes-year-note">Select one or more years (Ctrl/Cmd-click or Shift-click). Annual job counts and worker/job characteristics by block group.</p>
@@ -142,12 +161,12 @@
             </div>
           </div>
           <p id="lodes-availability-note" class="field-note">Race, ethnicity, education and sex data are unavailable before 2009.</p>
-        </section>
+        </details>
 
-        <section class="data-group" aria-labelledby="population-heading">
-          <div class="group-heading">
-            <h3 id="population-heading">Population Data - Source: ACS 2020–2024</h3>
-          </div>
+        <details class="data-group" aria-labelledby="population-heading">
+          <summary class="group-heading">
+            <h3 id="population-heading">Population Data — ACS</h3>
+          </summary>
           <label for="acs-year">ACS estimate period</label>
           <select id="acs-year" aria-describedby="acs-year-note"></select>
           <p class="field-note" id="acs-year-note">Select one or more five-year periods (Ctrl/Cmd-click or Shift-click). Each estimate covers the five years ending in the selected year; some measures are unavailable in earlier vintages.</p>
@@ -217,7 +236,7 @@
             </div>
           </div>
           <select id="acs-detail" multiple hidden aria-hidden="true" tabindex="-1"></select>
-        </section>
+        </details>
       </section>
 
     </aside>
@@ -225,26 +244,6 @@
     <div class="map-column">
     <section class="map-panel" aria-label="Interactive map">
       <div class="map-stage">
-        <section class="map-mode-controls map-equation-window" aria-label="Map configuration">
-          <div class="equation-window-header">
-            <p class="equation-window-title">Map Configuration</p>
-            <button id="map-configuration-collapse-toggle" class="map-configuration-collapse-toggle" type="button" aria-expanded="true" aria-controls="map-configuration-content" aria-label="Collapse Map Configuration" title="Collapse Map Configuration">‹</button>
-          </div>
-          <div id="map-configuration-content" class="map-configuration-content">
-          <label for="map-mode">Map mode</label>
-          <select id="map-mode">
-            <option value="single" selected>Single-variable</option>
-            <option value="combined">Combined index</option>
-          </select>
-          <label for="primary-measure">Primary measure</label>
-          <select id="primary-measure" aria-describedby="primary-measure-note">
-            <option value="jobs:total">Employment · Total jobs</option>
-          </select>
-          <label for="primary-year">Year displayed</label>
-          <select id="primary-year" hidden></select>
-          <p id="primary-measure-note" class="field-note">Choose the measure and displayed year. Gradient breaks are shared across all selected years.</p>
-          </div>
-        </section>
         <div id="map" role="application" aria-label="Interactive choropleth map of Flathead County"></div>
       </div>
       <footer class="map-footer">
