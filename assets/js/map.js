@@ -779,16 +779,7 @@
     updateCardFormat(dataPanelFormatModes.get(chartKey) || "count");
     render("bar");
   }
-  function updateSourceHeadings() {
-    const employmentHeading = document.querySelector("#employment-heading");
-    const populationHeading = document.querySelector("#population-heading");
-    if (employmentHeading) employmentHeading.textContent = "Employment Data - Source: LODES " + activeDisplayYear;
-    if (populationHeading) populationHeading.textContent = "Population Data - Source: ACS " +
-      (Number(activeDisplayYear) - 4) + "–" + activeDisplayYear;
-  }
-
   function renderDataPanel() {
-    updateSourceHeadings();
     const host = document.querySelector("#data-panel-cards");
     const selection = document.querySelector("#data-panel-selection");
     const viewSwitch = document.querySelector("#data-panel-view-switch");
