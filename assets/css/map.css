@@ -1913,3 +1913,81 @@ h1, h2, h3, h4, h5, h6 {
     display: none !important;
   }
 }
+
+
+/* Use one restrained chevron treatment for expandable controls throughout
+   the interface. The indicator is drawn with borders rather than glyphs. */
+.data-group > summary::after,
+.header-help summary::after,
+.year-dropdown-caret,
+.settings-collapse-toggle::before {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  border-radius: 0;
+  content: "";
+  flex: 0 0 8px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.data-group > summary::after {
+  margin: 0 4px 3px 10px;
+  color: var(--text-muted);
+  transform: rotate(-45deg);
+}
+.data-group[open] > summary::after { transform: rotate(45deg); }
+
+.header-help summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-help summary::after {
+  margin: 0 1px 3px 0;
+  color: currentColor;
+  transform: rotate(45deg);
+}
+.header-help[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.year-dropdown-caret {
+  display: block;
+  flex: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 0;
+  transform: rotate(45deg);
+}
+.year-dropdown-trigger[aria-expanded="true"] .year-dropdown-caret {
+  transform: rotate(225deg);
+}
+
+@media (min-width: 901px) {
+  .settings-collapse-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: transparent;
+    font-size: 0;
+  }
+  .settings-collapse-toggle::before {
+    display: block;
+    color: var(--accent-strong);
+    transform: rotate(135deg);
+  }
+  .settings-collapse-toggle[aria-expanded="false"]::before {
+    transform: rotate(-45deg);
+  }
+  .settings-collapse-toggle:hover::before,
+  .settings-collapse-toggle:focus-visible::before {
+    color: var(--accent-strong);
+  }
+}
+
+/* Separate the panel title from its controls with a quiet horizontal rule. */
+.control-panel > .control-panel-title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
