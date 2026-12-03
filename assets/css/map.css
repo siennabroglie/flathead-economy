@@ -1991,3 +1991,21 @@ h1, h2, h3, h4, h5, h6 {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
 }
+
+
+/* Center the Map Settings chevron optically within its circular control. */
+@media (min-width: 901px) {
+  .settings-collapse-toggle {
+    position: absolute;
+  }
+  .settings-collapse-toggle::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(135deg);
+  }
+  .settings-collapse-toggle[aria-expanded="false"]::before {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}
