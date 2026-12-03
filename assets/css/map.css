@@ -1885,3 +1885,31 @@ h1, h2, h3, h4, h5, h6 {
     min-height: 0;
   }
 }
+
+
+/* Panel title and secondary section headings. The Analysis and Data Selection
+   headings intentionally match the smaller map legend title treatment. */
+.control-panel > .control-panel-title {
+  margin: 0 42px 24px 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: calc(21px + 2pt);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.control-panel > .analysis-section h2,
+.control-panel > .control-section h2 {
+  margin: 3px 0 8px;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: calc(16px + 2pt);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+@media (min-width: 901px) {
+  .app-shell.settings-collapsed > .control-panel > .control-panel-title {
+    display: none !important;
+  }
+}
