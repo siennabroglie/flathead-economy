@@ -234,7 +234,7 @@
     const caret = document.createElement("span");
     caret.className = "year-dropdown-caret";
     caret.setAttribute("aria-hidden", "true");
-    caret.textContent = "▾";
+    
     trigger.append(triggerText, caret);
     const menu = document.createElement("div");
     menu.className = "year-dropdown-menu";
