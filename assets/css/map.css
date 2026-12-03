@@ -105,20 +105,44 @@ button, select { font: inherit; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 20px;
   align-items: start;
+  margin-top: 0;
 }
 .control-section > .section-kicker,
-.control-section > h2 { grid-column: 1 / -1; }
+.control-section > h2,
+.control-section > .data-selection-note { grid-column: 1 / -1; }
+.control-section > h2 { margin-bottom: 10px; }
+.data-selection-note {
+  margin: 0 0 5px;
+  color: var(--text-muted);
+  font-size: calc(11px + 2pt);
+  line-height: 1.45;
+}
 .data-group { min-width: 0; }
 .data-group:first-of-type { grid-column: 1; grid-row: 3; }
 .data-group + .data-group { grid-column: 2; grid-row: 3; border-left: 1px solid var(--border); padding-left: 20px; }
 .control-section { align-items: start; }
-.control-section .group-heading { align-items: flex-start; }
+.control-section .group-heading { align-items: center; }
 .control-section h3 { font-size: calc(13px + 2pt); }
+.data-group > summary { list-style: none; cursor: pointer; }
+.data-group > summary::-webkit-details-marker { display: none; }
+.data-group > summary::after {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 3px 10px;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+}
+.data-group[open] > summary::after { transform: rotate(45deg); }
+.data-group > summary h3 { flex: 1; }
 .measure-list { gap: 12px; }
 .measure-option.with-select { min-width: 0; }
 .measure-option select[multiple], #acs-detail[multiple] { min-height: 96px; }
 
-.control-section h2, .legend-section h2 {
+.control-section h2, .analysis-section h2, .legend-section h2 {
   margin: 3px 0 20px;
   font-family: var(--font-heading);
   font-size: calc(19px + 2pt);
@@ -219,6 +243,9 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .app-shell { padding: 12px; gap: 12px; }
   .control-panel { display: block; padding: 20px; grid-column: 1; grid-row: 1; }
   .control-section { display: block; }
+  .analysis-controls { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .analysis-controls label { margin-top: 7px; }
+  .analysis-controls .field-note { margin-top: 5px; }
   .data-group:first-of-type, .data-group + .data-group { grid-column: auto; grid-row: auto; }
   .data-group + .data-group { border-left: 0; padding-left: 0; }
   .map-panel { grid-column: 1; grid-row: 2; }
@@ -257,89 +284,47 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 }
 
 
-/* Map mode and primary measure controls */
-.map-mode-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
-  margin: 0 0 20px;
-  padding: 14px;
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+/* Analysis controls now live at the top of the left-hand panel. */
+.analysis-section {
+  margin: 0 0 24px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--border);
 }
-.map-mode-controls label {
-  margin: 4px 0 0;
+.analysis-section h2,
+.control-section h2,
+.legend-section h2 {
+  margin: 3px 0 18px;
+  font-family: var(--font-heading);
+  font-size: calc(19px + 2pt);
+  font-weight: 650;
+  letter-spacing: normal;
+}
+.analysis-controls {
+  display: grid;
+  grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 9px 14px;
+}
+.analysis-controls label {
+  margin: 0;
   color: var(--text);
   font-size: calc(12px + 2pt);
   font-weight: 650;
 }
-.map-mode-controls .field-note { margin: 2px 0 0; }
+.analysis-controls select {
+  min-height: 38px;
+  padding: 7px 30px 7px 9px;
+  font-size: calc(11px + 2pt);
+}
+.analysis-controls .field-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
 #primary-measure:disabled { opacity: .55; cursor: not-allowed; }
-
-/* Map-mode / equation window overlays the map; keep visual tuning in this stylesheet. */
 .map-stage { position: relative; }
-.map-equation-window {
-  position: absolute;
-  z-index: 800;
-  top: 14px;
-  right: 14px;
-  width: min(285px, calc(100% - 28px));
-  margin: 0;
-  padding: 12px 14px;
-  gap: 5px;
-  background: var(--surface);
-  box-shadow: 0 6px 24px rgb(20 30 22 / 18%);
-}
-.equation-window-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 28px;
-}
-.equation-window-title { margin: 0; }
-.map-configuration-collapse-toggle {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
-  margin: 0;
-  padding: 0 0 3px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface-muted);
-  color: var(--accent-strong);
-  font: 24px/1 Arial, sans-serif;
-  cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-}
-.map-configuration-collapse-toggle:hover,
-.map-configuration-collapse-toggle:focus-visible {
-  background: var(--accent-soft);
-  border-color: var(--accent-strong);
-  outline: none;
-}
-.map-configuration-content { display: grid; gap: 5px; }
-.map-equation-window.is-collapsed { width: min(210px, calc(100% - 28px)); }
-.map-equation-window.is-collapsed .map-configuration-content { display: none; }
-.equation-window-title {
-  margin: 0 0 3px;
-  color: var(--accent);
-  font-size: calc(10px + 2pt);
-  font-weight: 800;
-  letter-spacing: normal;
-}
-.map-equation-window label { margin: 2px 0 0; }
-.map-equation-window select { min-height: 34px; padding: 6px 9px; font-size: calc(11px + 2pt); }
-.map-equation-window .field-note { font-size: calc(10px + 2pt); }
 #map { position: relative; }
 .measure-option.with-select select[data-acs-selector] { min-height: 72px; }
 .measure-option.with-select select[data-acs-selector]:disabled { opacity: .45; cursor: not-allowed; background: var(--surface-muted); }
-@media (max-width: 600px) {
-  .map-equation-window { top: 10px; right: 10px; width: min(250px, calc(100% - 20px)); }
-}
 
 /* Clickable subcategory checkboxes: no Ctrl/Command-click required for multi-selection. */
 .subcategory-list { display:grid; gap:0px; max-height:100px; overflow:auto; padding:0 8px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
@@ -1492,22 +1477,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .control-section label,
 .data-group > label,
 .basis-toggle legend,
-.map-equation-window label {
+.analysis-controls label {
   color: var(--text);
   font-size: calc(var(--type-control-label) + 2pt);
   font-weight: var(--weight-control-label);
   line-height: 1.4;
 }
 
-.equation-window-title {
-  margin: 0 0 5px;
-  color: var(--accent);
-  font-size: calc(10px + 2pt);
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: normal;
-  text-transform: uppercase;
-}
 
 .field-note,
 .data-panel-selection,
@@ -1608,7 +1584,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .control-panel,
 .map-panel,
 .data-panel,
-.map-equation-window,
+
 .header-help-content {
   border: 0;
   border-radius: 0;
@@ -1765,6 +1741,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 8px;
   }
 
+  .app-shell.settings-collapsed > .control-panel > .analysis-section,
   .app-shell.settings-collapsed > .control-panel > .control-section {
     display: none !important;
   }
@@ -1781,7 +1758,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 52px;
     left: 50%;
     color: var(--text-muted);
-    content: "MAP SETTINGS";
+    content: "DATA & ANALYSIS";
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1858,7 +1835,7 @@ h1, h2, h3, h4, h5, h6 {
   accent-color: var(--accent-strong);
   flex: 0 0 auto;
 }
-#primary-year[hidden], .map-mode-controls label[hidden] { display: none !important; }
+#primary-year[hidden], .analysis-controls label[hidden] { display: none !important; }
 
 /* Keep the desktop data windows within the visible area below the page header.
    The settings and map share the first row; Data Summary scrolls independently
